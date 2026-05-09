@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELBANNA CALC</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-primary-fixed selection:text-on-primary-fixed bg-background text-[var(--text-main)]">
+    
+    <!-- Navigation -->
+    <nav class="glass-nav sticky top-0 z-50 w-full flex flex-col">
+        <div class="flex justify-between items-center w-full px-4 md:px-16 py-4">
+            <div class="flex items-center gap-3">
+                <svg class="text-primary-fixed w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                <div class="flex flex-col -gap-1">
+                    <span class="font-display text-2xl italic tracking-tighter text-[var(--text-main)]" data-i18n="brand">ELBANNA CALC</span>
+                    <span class="text-[8px] font-black tracking-widest text-primary-fixed uppercase" data-i18n="protocol">بروتوكول البنا</span>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex items-center gap-8">
+                <button id="tab-home" onclick="switchTab('home')" class="font-black text-sm transition-all text-primary-fixed border-b-2 border-primary-fixed pb-1" data-i18n="home">الرئيسية</button>
+                <button id="tab-calc" onclick="switchTab('calc')" class="font-black text-sm transition-all hover:text-primary-fixed text-on-surface-variant pb-1 border-b-2 border-transparent" data-i18n="lab">المعمل يا بطل</button>
+                <button id="tab-method" onclick="switchTab('method')" class="font-black text-sm transition-all hover:text-primary-fixed text-on-surface-variant pb-1 border-b-2 border-transparent" data-i18n="method">إزاي بنحسبها</button>
+                <button id="tab-protocol" onclick="switchTab('protocol')" class="font-black text-sm transition-all hover:text-primary-fixed text-on-surface-variant pb-1 border-b-2 border-transparent" data-i18n="protocol">بروتوكول البنا</button>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 mr-2 md:mr-4 border-r border-border-subtle pr-2 md:pr-4">
+                    <button id="lang-toggle-btn" onclick="toggleLang()" class="text-on-surface-variant hover:text-primary-fixed transition-colors font-black text-xs uppercase">EN</button>
+                    <button onclick="toggleTheme()" class="text-on-surface-variant hover:text-primary-fixed transition-colors">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+                    </button>
+                </div>
+                <button onclick="switchTab('calc')" class="bg-primary-fixed text-on-primary-fixed font-black text-[10px] sm:text-sm md:text-lg px-3 sm:px-6 py-2 rounded-sm hover:opacity-80 transition-all glow-active flex items-center gap-1 sm:gap-2 whitespace-nowrap">
+                    <span data-i18n="start">يلا أحسب!</span> 
+                    <svg class="w-3 h-3 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Tabs -->
+        <div id="mobile-tabs-container" class="flex lg:hidden items-center justify-between overflow-x-auto gap-6 w-full px-4 pb-4 hide-scrollbar">
+            <button id="tab-home-mob" onclick="switchTab('home')" class="whitespace-nowrap font-black text-xs transition-all text-primary-fixed border-b-2 border-primary-fixed pb-1" data-i18n="home">الرئيسية</button>
+            <button id="tab-calc-mob" onclick="switchTab('calc')" class="whitespace-nowrap font-black text-xs transition-all hover:text-primary-fixed text-on-surface-variant pb-1 border-b-2 border-transparent" data-i18n="lab">المعمل يا بطل</button>
+            <button id="tab-method-mob" onclick="switchTab('method')" class="whitespace-nowrap font-black text-xs transition-all hover:text-primary-fixed text-on-surface-variant pb-1 border-b-2 border-transparent" data-i18n="method">إزاي بنحسبها</button>
+            <button id="tab-protocol-mob" onclick="switchTab('protocol')" class="whitespace-nowrap font-black text-xs transition-all hover:text-primary-fixed text-on-surface-variant pb-1 border-b-2 border-transparent" data-i18n="protocol">بروتوكول البنا</button>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        
+        <!-- Home Section -->
+        <div id="home-section">
+            <section class="relative w-full min-h-[90vh] flex items-center px-4 md:px-16 py-20 overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img alt="Elite Performance" class="w-full h-full object-cover opacity-15 grayscale contrast-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLqbLp5cPCJdIjuBQeN2v-hy643fEzj_GlR59n7A8GQ1uot5UOgu5Vxt4ZYkbNVbNiKhCNETJOkXw2hJZMVNKUJhAj4KD3ThJEzgqfnSJFT_sbSFZ3n-A6NLy6j20AKFrwLtW8q9T-owEh5N5ffuP-Q9PdprfDz1vf96loDILaYWEzTplzCe4j_2MtULVRu4vkOuCnvENwup6WVYx7zhWurhpFXNsbIzFNpCBgwN9z3bw3AKztC3xiNygVF6HbplqB4PlycwV6sFI" referrerpolicy="no-referrer" />
+                    <div class="absolute inset-0 bg-gradient-to-l from-background via-background/80 to-transparent z-10"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-10"></div>
+                </div>
+
+                <div class="relative z-20 max-w-4xl">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="bg-primary-fixed text-on-primary-fixed font-black text-[10px] px-2 py-1 rounded-xs">صناعة مصرية احترافية</span>
+                        <span class="text-on-surface-variant text-[10px] font-bold tracking-widest uppercase">نظام تحليل البيانات البيومترية المعقدة</span>
+                    </div>
+
+                    <h1 class="font-black text-5xl md:text-9xl text-[var(--text-main)] uppercase italic tracking-tighter leading-[0.85] drop-shadow-2xl">
+                        <span data-i18n="heroTitle">حاسبة سعرات البنا</span> <br />
+                        <span class="text-primary-fixed" data-i18n="heroSub">للجامدين بس</span>
+                    </h1>
+
+                    <p class="text-xl md:text-3xl text-on-surface-variant max-w-2xl border-r-4 pr-8 border-primary-fixed mt-8 font-bold leading-snug" data-i18n="heroDesc">
+                        مفيش هبد هنا.. نظام البنا بيحلل حرق جسمك بالظبط وبأحدث الأبحاث العلمية.. صممناه للمحترفين بلمسة مصرية عبقرية.. يلا بينا.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-6 mt-12">
+                        <button onclick="switchTab('calc')" class="bg-primary-fixed text-on-primary-fixed font-black text-2xl px-12 py-6 rounded-sm hover:-translate-y-1 transition-all glow-active flex items-center justify-center gap-4 italic uppercase">
+                            <span data-i18n="enterLab">يلا خش جرب</span>
+                            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path><path d="M5.52 16h12.96"></path></svg>
+                        </button>
+                        <div class="flex items-center gap-4 bg-bg-subtle border border-border-subtle p-4 rounded-sm">
+                            <svg class="text-primary-fixed w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-black uppercase text-primary-fixed" data-i18n="securitySystem">أمان في أمان</span>
+                                <span class="text-[10px] text-on-surface-variant" data-i18n="encryption">بياناتك متشفرة ومحدش هيعرفها</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Calc Section -->
+        <div id="calc-section" style="display: none;" class="px-4 md:px-16 py-20">
+            <div class="max-w-5xl mx-auto flex flex-col gap-12">
+                <div class="text-center">
+                    <h2 class="font-black text-5xl text-primary-fixed italic uppercase leading-tight" data-i18n="calcTitle">بنعالج بياناتك يا نجم</h2>
+                    <p class="text-on-surface-variant font-bold mt-2" data-i18n="calcSub">نظام البنا شغال بيظبطلك بروتوكولك دلوقتي</p>
+                    <button onclick="switchTab('home')" class="mt-4 text-xs font-black uppercase text-primary-fixed hover:underline flex items-center gap-2 mx-auto">
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg> 
+                        <span data-i18n="back">إرجع ورا يا كابتن</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 bg-surface-container border border-surface-variant p-8 md:p-12 rounded-lg">
+                    <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="flex flex-col gap-6">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-xs font-black text-on-surface-variant flex items-center gap-2 uppercase tracking-widest"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg> <span data-i18n="weight">وزنك كام؟ (كجم)</span></label>
+                                <input id="input-weight" type="number" min="30" max="300" value="75" oninput="enforceLimits(this, 3)" onblur="clampOnBlur(this, 30, 300)" class="bg-background border border-surface-variant p-4 rounded-sm text-3xl font-black focus:border-primary-fixed outline-none text-right" />
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-xs font-black text-on-surface-variant flex items-center gap-2 uppercase tracking-widest"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 2 12 5 15"></polyline><polyline points="9 5 12 2 15 5"></polyline><polyline points="15 19 12 22 9 19"></polyline><polyline points="19 9 22 12 19 15"></polyline><line x1="2" y1="12" x2="22" y2="12"></line><line x1="12" y1="2" x2="12" y2="22"></line></svg> <span data-i18n="height">طولك كام؟ (سم)</span></label>
+                                <input id="input-height" type="number" min="100" max="250" value="175" oninput="enforceLimits(this, 3)" onblur="clampOnBlur(this, 100, 250)" class="bg-background border border-surface-variant p-4 rounded-sm text-3xl font-black focus:border-primary-fixed outline-none text-right" />
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-xs font-black text-on-surface-variant flex items-center gap-2 uppercase tracking-widest"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17H5"></path><path d="M19 7h-9"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg> <span data-i18n="age">عندك كام سنة؟</span></label>
+                                <input id="input-age" type="number" min="14" max="100" value="25" oninput="enforceLimits(this, 3)" onblur="clampOnBlur(this, 14, 100)" class="bg-background border border-surface-variant p-4 rounded-sm text-3xl font-black focus:border-primary-fixed outline-none text-right" />
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-6">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-xs font-black text-on-surface-variant uppercase tracking-widest" data-i18n="gender">نوعك إيه؟</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button id="btn-male" onclick="setGender('male')" class="p-4 font-black border transition-all uppercase text-sm bg-primary-fixed text-on-primary-fixed border-primary-fixed" data-i18n="male">ذكر</button>
+                                    <button id="btn-female" onclick="setGender('female')" class="p-4 font-black border transition-all uppercase text-sm bg-background border-surface-variant text-on-surface-variant" data-i18n="female">أنثى</button>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-xs font-black text-on-surface-variant uppercase tracking-widest" data-i18n="activity">بتتحرك قد إيه؟</label>
+                                <select id="activity-select" class="bg-background border border-surface-variant p-4 rounded-sm text-lg font-bold focus:border-primary-fixed outline-none appearance-none text-right">
+                                    <!-- Options generated by JS -->
+                                </select>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-xs font-black text-on-surface-variant uppercase tracking-widest" data-i18n="goal">عايز توصل لإيه؟</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <button id="btn-goal-weight_loss" onclick="setGoal('weight_loss')" class="p-3 font-black border transition-all text-[10px] bg-background border-surface-variant text-on-surface-variant font-bold">خسارة دهون</button>
+                                    <button id="btn-goal-maintenance" onclick="setGoal('maintenance')" class="p-3 font-black border transition-all text-[10px] bg-secondary-container text-white border-secondary-container">ثبات وزن</button>
+                                    <button id="btn-goal-weight_gain" onclick="setGoal('weight_gain')" class="p-3 font-black border transition-all text-[10px] bg-background border-surface-variant text-on-surface-variant font-bold">ضخامة عضلية</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col justify-center items-center gap-6 bg-primary-fixed/5 border-l border-border-subtle p-4 rounded-lg">
+                        <button onclick="calculateNutrition()" class="w-full bg-primary-fixed text-on-primary-fixed font-black py-8 rounded-sm glow-active hover:scale-105 transition-all text-2xl uppercase italic" data-i18n="generate">
+                            طلعلي البروتوكول يلا
+                        </button>
+                        <div class="flex flex-col items-center gap-1 opacity-50">
+                            <svg class="w-8 h-8 text-primary-fixed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path><path d="M5.52 16h12.96"></path></svg>
+                            <span class="text-[10px] font-black uppercase text-center"><span data-i18n="engine">محرك البنا الأصلي</span><br/><span data-i18n="verified">بروتوكول متراجع وصح الصح</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div id="calc-results" style="display: none;" class="flex-col gap-8">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="bg-primary-fixed text-on-primary-fixed p-6 rounded-lg text-center flex flex-col justify-center">
+                            <span class="text-[10px] font-black uppercase opacity-70" data-i18n="calories">سعراتك اللي محتاجها في اليوم</span>
+                            <div id="res-target" class="text-5xl font-black italic">0</div>
+                            <span id="res-target-sub" class="text-[10px] font-bold">لتحقيق ثبات وزن</span>
+                        </div>
+                        <div class="bg-bg-subtle border border-border-subtle p-6 rounded-lg text-center">
+                            <span class="text-[10px] font-black text-on-surface-variant uppercase" data-i18n="bmr">حرق جسمك وأنت مريح (BMR)</span>
+                            <div id="res-bmr" class="text-3xl font-black text-[var(--text-main)] mt-1">0</div>
+                            <span id="res-bmr-sub" class="text-[10px] font-bold text-on-surface-variant">سعرة أثناء الراحة</span>
+                        </div>
+                        <div class="bg-bg-subtle border border-border-subtle p-6 rounded-lg text-center">
+                            <span class="text-[10px] font-black text-on-surface-variant uppercase" data-i18n="bmi">مؤشر كتلتك (BMI)</span>
+                            <div id="res-bmi" class="text-3xl font-black mt-1 text-primary-fixed">0</div>
+                            <span id="res-bmi-status" class="text-[10px] font-bold text-primary-fixed">وزن مثالي</span>
+                        </div>
+                        <div class="bg-bg-subtle border border-border-subtle p-6 rounded-lg text-center">
+                            <span class="text-[10px] font-black text-on-surface-variant uppercase" data-i18n="water">اشرب مية قد إيه؟</span>
+                            <div class="text-3xl font-black text-[var(--text-main)] mt-1"><span id="res-water">0L</span></div>
+                            <span id="res-water-sub" class="text-[10px] font-bold text-on-surface-variant">لتر / يومياً</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface-container border border-surface-variant p-8 md:p-12 rounded-lg">
+                        <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
+                            <h3 class="text-3xl font-black text-[var(--text-main)] italic uppercase tracking-tighter flex items-center gap-4">
+                                <svg class="text-primary-fixed w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"></path><path d="m21 21-1-1"></path><path d="m3 3 1 1"></path><path d="m18 22 4-4"></path><path d="m2 6 4-4"></path><path d="m3 10 7-7"></path><path d="m14 21 7-7"></path></svg> 
+                                <span data-i18n="macros">تقسيمة أكلك (الماكروز)</span>
+                            </h3>
+                            <div class="flex gap-2">
+                                <span class="px-3 py-1 bg-bg-subtle text-[10px] font-black uppercase text-primary-fixed border border-primary-fixed/20">ELBANNA ALGO</span>
+                                <span class="px-3 py-1 bg-bg-subtle text-[10px] font-black uppercase text-on-surface-variant border border-border-subtle">REAL RESEARCH</span>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                            <div class="flex flex-col gap-5">
+                                <div class="flex justify-between items-baseline">
+                                    <span class="text-xs font-black uppercase text-secondary-container tracking-widest" data-i18n="protein">بروتين للبناء</span>
+                                    <span id="res-protein" class="text-4xl font-black text-[var(--text-main)] italic">0g</span>
+                                </div>
+                                <div class="w-full bg-bg-subtle h-3 rounded-full overflow-hidden">
+                                    <div class="bg-secondary-container h-full w-[40%]"></div>
+                                </div>
+                                <p class="text-[10px] text-on-surface-variant font-bold leading-relaxed" data-i18n="proteinDesc">
+                                    بروتوكول البناء والاستشفاء. ضروري لحماية الكتلة العضلية.
+                                </p>
+                            </div>
+                            
+                            <div class="flex flex-col gap-5">
+                                <div class="flex justify-between items-baseline">
+                                    <span class="text-xs font-black uppercase text-primary-fixed tracking-widest" data-i18n="carbs">كارب للطاقة</span>
+                                    <span id="res-carbs" class="text-4xl font-black text-[var(--text-main)] italic">0g</span>
+                                </div>
+                                <div class="w-full bg-bg-subtle h-3 rounded-full overflow-hidden">
+                                    <div class="bg-primary-fixed h-full w-[45%]"></div>
+                                </div>
+                                <p class="text-[10px] text-on-surface-variant font-bold leading-relaxed" data-i18n="carbsDesc">
+                                    وقود الجهاز العصبي المركزي ومخازن الجليكوجين.
+                                </p>
+                            </div>
+
+                            <div class="flex flex-col gap-5">
+                                <div class="flex justify-between items-baseline">
+                                    <span class="text-xs font-black uppercase text-orange-400 tracking-widest" data-i18n="fat">دهون صحية</span>
+                                    <span id="res-fat" class="text-4xl font-black text-[var(--text-main)] italic">0g</span>
+                                </div>
+                                <div class="w-full bg-bg-subtle h-3 rounded-full overflow-hidden">
+                                    <div class="bg-orange-400 h-full w-[15%]"></div>
+                                </div>
+                                <p class="text-[10px] text-on-surface-variant font-bold leading-relaxed" data-i18n="fatDesc">
+                                    التوازن الهرموني وامتصاص الفيتامينات.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-12 p-6 bg-primary-fixed/5 border border-primary-fixed/10 rounded-sm flex items-start gap-4">
+                            <svg class="text-primary-fixed w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                            <p class="text-[11px] font-bold text-on-surface-variant leading-relaxed" data-i18n="scientificNote">
+                                ملاحظة علمية: هذه القيم تقريبية بناءً على خوارزمية Mifflin-St Jeor. للأداء المثالي، يُنصح بمراقبة معدلات القوة والوزن أسبوعياً.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Method Section -->
+        <div id="method-section" style="display: none;" class="px-4 md:px-16 py-20">
+            <div class="max-w-5xl mx-auto flex flex-col gap-12">
+                <div class="text-center">
+                    <h2 class="font-black text-5xl text-primary-fixed italic uppercase leading-tight" data-i18n="methodTitle">المنهجية العلمية</h2>
+                    <p class="text-on-surface-variant font-bold mt-2" data-i18n="methodDesc">كيف يقوم محرك البنا بتحليل بياناتك؟</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-surface-container border border-surface-variant p-8 rounded-lg hover:-translate-y-1 transition-transform">
+                        <h3 class="text-2xl font-black text-[var(--text-main)] mb-4 flex items-center gap-2"><svg class="w-6 h-6 text-primary-fixed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> <span data-i18n="method1Title">معادلة Mifflin-St Jeor</span></h3>
+                        <p class="text-on-surface-variant font-bold text-sm leading-relaxed" data-i18n="method1Desc">نعتمد في محرك البنا على معادلة Mifflin-St Jeor لأنها تعتبر الأحدث والأكثر دقة في الأبحاث العلمية الحديثة لحساب معدل الأيض الأساسي (BMR) مقارنة بالمعادلات القديمة.</p>
+                    </div>
+                    <div class="bg-surface-container border border-surface-variant p-8 rounded-lg hover:-translate-y-1 transition-transform">
+                        <h3 class="text-2xl font-black text-[var(--text-main)] mb-4 flex items-center gap-2"><svg class="w-6 h-6 text-primary-fixed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg> <span data-i18n="method2Title">معامل النشاط البدني</span></h3>
+                        <p class="text-on-surface-variant font-bold text-sm leading-relaxed" data-i18n="method2Desc">يتم ضرب معدل الأيض الأساسي في معامل دقيق يعكس مستوى نشاطك الأسبوعي للحصول على إجمالي السعرات التي تحرقها يومياً (TDEE).</p>
+                    </div>
+                    <div class="bg-surface-container border border-surface-variant p-8 rounded-lg hover:-translate-y-1 transition-transform">
+                        <h3 class="text-2xl font-black text-[var(--text-main)] mb-4 flex items-center gap-2"><svg class="w-6 h-6 text-primary-fixed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18h8"></path><path d="M19 16v6"></path><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18"></path></svg> <span data-i18n="method3Title">توزيع الماكروز</span></h3>
+                        <p class="text-on-surface-variant font-bold text-sm leading-relaxed" data-i18n="method3Desc">يتم توزيع السعرات الحرارية بناءً على بروتوكولات الأداء العالي: بروتين كافٍ للبناء، دهون صحية للتوازن الهرموني، وكاربوهيدرات لدعم الطاقة.</p>
+                    </div>
+                    <div class="bg-surface-container border border-surface-variant p-8 rounded-lg hover:-translate-y-1 transition-transform">
+                        <h3 class="text-2xl font-black text-[var(--text-main)] mb-4 flex items-center gap-2"><svg class="w-6 h-6 text-primary-fixed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg> <span data-i18n="method4Title">التعديل المستمر</span></h3>
+                        <p class="text-on-surface-variant font-bold text-sm leading-relaxed" data-i18n="method4Desc">الجسم البشري ديناميكي وليس آلة. هذه الأرقام هي نقطة البداية المثالية، ويجب التعديل عليها أسبوعياً بناءً على استجابة الجسم والوزن.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Protocol Section -->
+        <div id="protocol-section" style="display: none;" class="px-4 md:px-16 py-20">
+            <div class="max-w-5xl mx-auto flex flex-col gap-12">
+                <div class="text-center">
+                    <h2 class="font-black text-5xl text-primary-fixed italic uppercase leading-tight" data-i18n="protocolTitle">بروتوكول البنا</h2>
+                    <p class="text-on-surface-variant font-bold mt-2" data-i18n="protocolDesc">قواعد وأسس النظام الاحترافي</p>
+                </div>
+                <div class="bg-surface-container border border-surface-variant p-8 md:p-12 rounded-lg flex flex-col gap-8">
+                    <div class="flex items-start gap-6 hover:bg-bg-subtle p-4 rounded-lg transition-colors">
+                        <div class="bg-primary-fixed text-on-primary-fixed w-12 h-12 rounded-full flex items-center justify-center font-black text-xl flex-shrink-0">1</div>
+                        <div>
+                            <h4 class="text-xl font-black text-[var(--text-main)] mb-2" data-i18n="prot1Title">الالتزام بالميزان</h4>
+                            <p class="text-on-surface-variant text-sm font-bold leading-relaxed" data-i18n="prot1Desc">استخدم ميزان المطبخ لوزن كل طعامك. التقدير بالعين يؤدي إلى أخطاء فادحة في حساب السعرات.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6 hover:bg-bg-subtle p-4 rounded-lg transition-colors">
+                        <div class="bg-primary-fixed text-on-primary-fixed w-12 h-12 rounded-full flex items-center justify-center font-black text-xl flex-shrink-0">2</div>
+                        <div>
+                            <h4 class="text-xl font-black text-[var(--text-main)] mb-2" data-i18n="prot2Title">الترطيب الدائم</h4>
+                            <p class="text-on-surface-variant text-sm font-bold leading-relaxed" data-i18n="prot2Desc">الماء هو أساس العمليات الحيوية وحرق الدهون. تأكد من شرب احتياجك اليومي الموضح في النتائج.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6 hover:bg-bg-subtle p-4 rounded-lg transition-colors">
+                        <div class="bg-primary-fixed text-on-primary-fixed w-12 h-12 rounded-full flex items-center justify-center font-black text-xl flex-shrink-0">3</div>
+                        <div>
+                            <h4 class="text-xl font-black text-[var(--text-main)] mb-2" data-i18n="prot3Title">النوم الجيد</h4>
+                            <p class="text-on-surface-variant text-sm font-bold leading-relaxed" data-i18n="prot3Desc">الاستشفاء العضلي وحرق الدهون يحدث أثناء النوم. احرص على 7-9 ساعات من النوم العميق ليلاً.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6 hover:bg-bg-subtle p-4 rounded-lg transition-colors">
+                        <div class="bg-primary-fixed text-on-primary-fixed w-12 h-12 rounded-full flex items-center justify-center font-black text-xl flex-shrink-0">4</div>
+                        <div>
+                            <h4 class="text-xl font-black text-[var(--text-main)] mb-2" data-i18n="prot4Title">الاستمرارية</h4>
+                            <p class="text-on-surface-variant text-sm font-bold leading-relaxed" data-i18n="prot4Desc">النتائج تحتاج إلى وقت. التزم بالبروتوكول لمدة لا تقل عن أسبوعين قبل إجراء أي تعديلات.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="w-full px-4 md:px-16 py-12 bg-surface/40 border-t border-border-subtle mt-24">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-10">
+                <div class="flex items-center gap-6">
+                    <div class="relative">
+                        <div class="w-24 h-24 rounded-sm border-2 border-primary-fixed bg-primary-fixed/10 flex items-center justify-center p-2 text-center text-[10px] font-black text-[var(--text-main)] italic leading-none overflow-hidden">
+                            <span class="relative z-10 font-black">AHMED<br/>ELBANA</span>
+                            <div class="absolute inset-0 bg-primary-fixed/20 animate-pulse"></div>
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 bg-primary-fixed text-on-primary-fixed p-1">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1 text-right">
+                        <h3 class="text-2xl font-black text-[var(--text-main)] italic uppercase tracking-tighter">صُنع بواسطة أحمد البنا</h3>
+                        <p class="text-on-surface-variant text-[12px] font-black">طالب أمن سيبراني - جامعة الزقازيق (ZU)</p>
+                        <div class="flex gap-3 mt-3">
+                            <div class="flex items-center gap-2 text-[9px] font-black text-primary-fixed uppercase tracking-widest border border-primary-fixed/20 px-3 py-1 bg-bg-subtle">
+                                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg> Cyber Security
+                            </div>
+                            <div class="flex items-center gap-2 text-[9px] font-black text-primary-fixed uppercase tracking-widest border border-primary-fixed/20 px-3 py-1 bg-bg-subtle">
+                                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path><path d="M5.52 16h12.96"></path></svg> Bio-Data System
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:block max-w-sm">
+                    <div class="bg-bg-subtle p-6 border-r-2 border-primary-fixed backdrop-blur-md">
+                        <p class="text-[10px] font-bold text-on-surface-variant leading-relaxed">
+                            تم بناء هذا النظام باستخدام HTML و CSS و JS النقي، مع دمج خوارزميات تحليل البيانات لضمان أعلى دقة ممكنة. "البيانات هي الوقود الحقيقي للمستقبل".
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-surface-container border-t border-surface-variant w-full py-16 px-4 md:px-16 flex flex-col md:flex-row justify-between items-center gap-8 mt-auto">
+        <div class="flex flex-col items-center md:items-start gap-2">
+            <span class="font-display text-2xl text-[var(--text-main)] italic tracking-tighter">ELBANNA CALC</span>
+            <span class="text-[10px] text-on-surface-variant text-center md:text-left tracking-widest font-black uppercase" data-i18n="footerNote">
+                © 2026 جميع الحقوق محفوظة للمطور أحمد البنا - جامعة الزقازيق.
+            </span>
+        </div>
+    </footer>
+</body>
+</html>
